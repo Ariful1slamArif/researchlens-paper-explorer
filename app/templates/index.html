@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f6f7f4">
+    <meta name="description" content="Explore research papers with transparent, clearly labeled demo analysis.">
+    <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+    <title>ResearchLens — Paper Explorer</title>
+    <link rel="stylesheet" href="/static/styles.css">
+    <script src="/static/app.js" defer></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <a class="brand" href="/" aria-label="ResearchLens home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 36 36" role="img"><circle cx="15" cy="15" r="8"></circle><path d="m21 21 8 8M12 15h6m-3-3v6"></path></svg>
+          </span>
+          <span>research<span class="brand-light">lens</span></span>
+        </a>
+
+        <p class="nav-label">WORKSPACE</p>
+        <nav class="primary-nav" aria-label="Main navigation">
+          <button class="nav-item is-active" data-view="discover" type="button">
+            <span class="nav-icon" aria-hidden="true">⌕</span>
+            <span>Discover papers</span>
+          </button>
+          <button class="nav-item" data-view="library" type="button">
+            <span class="nav-icon" aria-hidden="true">▤</span>
+            <span>My reading list</span>
+            <span class="nav-count" id="library-count">0</span>
+          </button>
+        </nav>
+
+        <div class="sidebar-rule"></div>
+        <p class="nav-label">QUICK TOPICS</p>
+        <div class="topic-list" id="topic-list">
+          <button class="topic-link" data-category="Machine Learning" type="button"><i class="topic-dot dot-violet"></i>Machine learning</button>
+          <button class="topic-link" data-category="Natural Language Processing" type="button"><i class="topic-dot dot-blue"></i>Language & NLP</button>
+          <button class="topic-link" data-category="Computer Vision" type="button"><i class="topic-dot dot-orange"></i>Computer vision</button>
+          <button class="topic-link" data-category="cs.AI" type="button"><i class="topic-dot dot-green"></i>Artificial intelligence</button>
+        </div>
+
+        <div class="sidebar-spacer"></div>
+        <div class="sidebar-note">
+          <span class="note-icon" aria-hidden="true">✳</span>
+          <p><strong>Read with context.</strong><br>Analysis labels tell you what is an automated demo and what comes from a paper's own abstract.</p>
+        </div>
+        <div class="profile">
+          <span class="profile-avatar">RL</span>
+          <span><strong>Guest researcher</strong><small>Reading space · this browser</small></span>
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <header class="topbar">
+          <div class="breadcrumbs"><span>Workspace</span><span class="crumb-slash">/</span><strong id="breadcrumb-current">Discover</strong></div>
+          <div class="topbar-actions">
+            <a class="api-link" href="/docs" target="_blank" rel="noreferrer"><span aria-hidden="true">⌘</span> API docs <span class="external-arrow" aria-hidden="true">↗</span></a>
+            <span class="topbar-divider"></span>
+            <span class="status-dot" aria-label="API connected"></span>
+            <span class="system-status">System operational</span>
+          </div>
+        </header>
+
+        <div class="content-wrap">
+          <section class="page-heading" aria-labelledby="page-title">
+            <div>
+              <p class="eyebrow"><span class="eyebrow-line"></span>THE RESEARCH DESK</p>
+              <h1 id="page-title">Explore the frontier.</h1>
+              <p class="page-subtitle" id="page-subtitle">A calmer way to find the ideas shaping tomorrow.</p>
+            </div>
+            <div class="heading-mark" aria-hidden="true">R<span>/</span>L</div>
+          </section>
+
+          <section class="source-banner" aria-label="Analysis and data notice">
+            <span class="banner-icon" aria-hidden="true">i</span>
+            <p><strong>Transparent demo mode.</strong> Sample records are fictional. Summaries and keywords are simple text heuristics — not AI analysis. Switch to arXiv for real paper metadata.</p>
+            <button type="button" class="banner-dismiss" aria-label="Dismiss information">×</button>
+          </section>
+          <p class="sr-only" id="storage-notice" role="status"></p>
+
+          <section class="search-panel" aria-label="Search research papers">
+            <form id="search-form" class="search-form">
+              <span class="search-symbol" aria-hidden="true">⌕</span>
+              <label class="sr-only" for="search-input">Search papers</label>
+              <input id="search-input" name="q" type="search" maxlength="160" placeholder="Search papers, topics, authors..." autocomplete="off">
+              <kbd class="search-hint">Enter ↵</kbd>
+              <button class="search-button" type="submit">Search <span aria-hidden="true">↗</span></button>
+            </form>
+            <div class="search-tools">
+              <div class="source-switch" role="group" aria-label="Paper metadata source">
+                <button class="source-option is-selected" data-source="demo" type="button" aria-pressed="true"><span class="source-status"></span>Sample collection</button>
+                <button class="source-option" data-source="arxiv" type="button" aria-pressed="false"><span class="source-status"></span>arXiv index <span class="free-tag">FREE</span></button>
+              </div>
+              <div class="filter-group">
+                <label class="sr-only" for="category-filter">Research category</label>
+                <select id="category-filter">
+                  <option value="">All fields</option>
+                  <option value="Machine Learning">Machine learning</option>
+                  <option value="Natural Language Processing">Natural language processing</option>
+                  <option value="Computer Vision">Computer vision</option>
+                  <option value="cs.AI">Artificial intelligence · cs.AI</option>
+                  <option value="cs.LG">Machine learning · cs.LG</option>
+                  <option value="cs.CL">Computation & language · cs.CL</option>
+                  <option value="cs.CV">Computer vision · cs.CV</option>
+                  <option value="cs.RO">Robotics · cs.RO</option>
+                  <option value="stat.ML">Statistics · stat.ML</option>
+                </select>
+                <label class="sr-only" for="year-filter">Publication date range</label>
+                <select id="year-filter">
+                  <option value="">Any year</option>
+                  <option value="2025">2025–present</option>
+                  <option value="2024">2024–present</option>
+                  <option value="2023">2023–present</option>
+                  <option value="2020">2020–present</option>
+                </select>
+                <label class="sr-only" for="sort-filter">Sort results</label>
+                <select id="sort-filter">
+                  <option value="relevance">Most relevant</option>
+                  <option value="newest">Newest first</option>
+                </select>
+              </div>
+            </div>
+          </section>
+
+          <section class="results-section" aria-labelledby="results-title">
+            <div class="results-heading">
+              <div>
+                <p class="eyebrow eyebrow-small">CURATED FOR CURIOSITY</p>
+                <h2 id="results-title">Latest discoveries <span class="result-total" id="result-total">—</span></h2>
+              </div>
+              <button type="button" class="clear-filters" id="clear-filters">Reset filters <span aria-hidden="true">↺</span></button>
+            </div>
+            <p class="result-notice" id="result-notice" role="status"></p>
+            <div class="paper-grid" id="paper-grid" aria-live="polite"></div>
+            <div class="empty-state" id="empty-state" hidden>
+              <span class="empty-symbol" aria-hidden="true">⌕</span>
+              <h3 id="empty-title">No papers found</h3>
+              <p id="empty-copy">Try another search or broaden your filters.</p>
+              <button type="button" class="outline-button" id="empty-action">Explore sample papers</button>
+            </div>
+            <div class="loading-state" id="loading-state" hidden><span class="spinner"></span>Finding your next good read…</div>
+            <div class="pagination" id="pagination" hidden>
+              <span id="page-label"></span>
+              <div><button type="button" id="previous-page" aria-label="Previous page">←</button><button type="button" id="next-page" aria-label="Next page">→</button></div>
+            </div>
+          </section>
+
+          <footer class="page-footer">
+            <span>Built for thoughtful reading <span aria-hidden="true">✳</span></span>
+            <span>ResearchLens <span class="footer-separator">·</span> metadata is not endorsement</span>
+          </footer>
+        </div>
+      </main>
+    </div>
+
+    <dialog class="paper-dialog" id="paper-dialog" aria-labelledby="detail-title">
+      <div class="dialog-topline"><span class="eyebrow eyebrow-small">PAPER BRIEF</span><button type="button" class="dialog-close" id="dialog-close" aria-label="Close paper details">×</button></div>
+      <div id="paper-detail"></div>
+    </dialog>
+    <div class="toast-region" id="toast-region" aria-live="polite"></div>
+  </body>
+</html>

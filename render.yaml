@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: researchlens-demo
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.8
+      - key: DATABASE_PATH
+        value: /tmp/researchlens.sqlite3
+      - key: LOG_LEVEL
+        value: INFO
+      - key: ARXIV_ENABLED
+        value: true

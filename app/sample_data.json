@@ -1,0 +1,93 @@
+{
+  "notice": "SAMPLE DATA — illustrative records for the ResearchLens demo; these are not real citations.",
+  "papers": [
+    {
+      "id": "sample-attention-maps",
+      "title": "Attention Maps for Compact Visual Reasoning",
+      "authors": ["Mira Sen", "A. Rahman", "Elena Park"],
+      "abstract": "We present a compact vision-transformer design for visual reasoning on resource-constrained devices. The method combines patch grouping with sparse attention to reduce computation while preserving relationships between distant image regions. On three illustrative benchmark settings, the approach offers a useful accuracy-efficiency trade-off. This sample abstract is fictional and provided only to demonstrate the ResearchLens interface.",
+      "published": "2025-03-14",
+      "category": "Computer Vision",
+      "source": "sample",
+      "source_url": "https://example.org/researchlens/sample/attention-maps",
+      "pdf_url": null
+    },
+    {
+      "id": "sample-retrieval-augmented",
+      "title": "Retrieval-Augmented Generation with Lightweight Memory",
+      "authors": ["Nadia Karim", "Jon Bell"],
+      "abstract": "Retrieval-augmented language systems can answer specialized questions by grounding generation in external evidence. This sample study explores a lightweight memory index that refreshes selected passages instead of rebuilding a complete corpus. We describe a small evaluation protocol for measuring citation coverage and answer relevance. The record and abstract are fictional sample data, not a published paper.",
+      "published": "2024-11-06",
+      "category": "Natural Language Processing",
+      "source": "sample",
+      "source_url": "https://example.org/researchlens/sample/lightweight-memory",
+      "pdf_url": null
+    },
+    {
+      "id": "sample-graph-fraud",
+      "title": "Temporal Graph Signals for Interpretable Fraud Detection",
+      "authors": ["D. Okafor", "Isha Patel", "Minh Le"],
+      "abstract": "Financial transactions form evolving networks in which suspicious behavior may emerge over time. We describe a temporal graph learning baseline paired with human-readable neighborhood evidence for each alert. A controlled sample evaluation considers detection delay, class imbalance, and explanation stability. This fictional record is included to make the demo searchable and is not a real research citation.",
+      "published": "2025-01-22",
+      "category": "Machine Learning",
+      "source": "sample",
+      "source_url": "https://example.org/researchlens/sample/temporal-graphs",
+      "pdf_url": null
+    },
+    {
+      "id": "sample-edge-scheduling",
+      "title": "Adaptive Scheduling for Collaborative Edge Learning",
+      "authors": ["Farah Chowdhury", "Luca Moretti"],
+      "abstract": "Collaborative edge learning coordinates model updates across devices with different network and compute budgets. This sample paper studies a scheduling policy that adapts participation to observed communication delays while retaining a simple server-side objective. Experiments are framed around simulated clients and report convergence and resource use. This is a fictional example record for interface testing only.",
+      "published": "2024-08-19",
+      "category": "Machine Learning",
+      "source": "sample",
+      "source_url": "https://example.org/researchlens/sample/edge-scheduling",
+      "pdf_url": null
+    },
+    {
+      "id": "sample-private-learning",
+      "title": "A Practical Study of Privacy Budgets in Federated Learning",
+      "authors": ["Samira Das", "Noah Williams"],
+      "abstract": "Federated learning keeps raw examples on participating devices but does not by itself guarantee privacy. This sample analysis examines how privacy budgets and clipping choices interact with model utility under non-identically distributed client data. We outline reporting practices that make experimental assumptions easier to compare. The abstract is fictional demo content and should not be cited.",
+      "published": "2023-12-11",
+      "category": "Machine Learning",
+      "source": "sample",
+      "source_url": "https://example.org/researchlens/sample/privacy-budgets",
+      "pdf_url": null
+    },
+    {
+      "id": "sample-code-search",
+      "title": "Code Search with Structure-Aware Embeddings",
+      "authors": ["Y. Nakamura", "Grace Morgan", "Omar Ali"],
+      "abstract": "Searching software repositories requires matching intent across natural language, identifiers, and program structure. We sketch a structure-aware embedding pipeline that combines token context with lightweight syntax features. A reproducible sample protocol compares retrieval quality across query types and repository sizes. This fictional paper is sample data created for the ResearchLens project.",
+      "published": "2025-05-02",
+      "category": "Natural Language Processing",
+      "source": "sample",
+      "source_url": "https://example.org/researchlens/sample/structure-aware-search",
+      "pdf_url": null
+    },
+    {
+      "id": "sample-medical-imaging",
+      "title": "Robust Segmentation under Limited Medical Imaging Labels",
+      "authors": ["Leila Hassan", "P. Chen"],
+      "abstract": "Medical image segmentation datasets can be difficult to annotate at scale, and label quality may vary between sources. This sample study compares consistency regularization and augmentation strategies in a low-label setting. The discussion emphasizes dataset shift and transparent validation rather than clinical deployment. The title and abstract are fictional demonstration content and are not medical guidance.",
+      "published": "2024-04-03",
+      "category": "Computer Vision",
+      "source": "sample",
+      "source_url": "https://example.org/researchlens/sample/limited-label-segmentation",
+      "pdf_url": null
+    },
+    {
+      "id": "sample-evaluation-language-models",
+      "title": "Evaluating Language Models beyond Single-Score Benchmarks",
+      "authors": ["R. Alvarez", "Amina Yusuf"],
+      "abstract": "Single aggregate scores can obscure differences in reasoning, calibration, and robustness across language model evaluations. We propose a compact reporting card that separates task families and records uncertainty alongside aggregate results. A small illustrative analysis highlights how evaluation design changes model rankings. This fictional sample entry exists only for demonstrating the ResearchLens experience.",
+      "published": "2023-09-27",
+      "category": "Natural Language Processing",
+      "source": "sample",
+      "source_url": "https://example.org/researchlens/sample/evaluation-reporting",
+      "pdf_url": null
+    }
+  ]
+}

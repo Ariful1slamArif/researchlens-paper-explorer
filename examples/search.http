@@ -1,0 +1,18 @@
+@baseUrl = http://127.0.0.1:8000
+@readerId = 43c75399-2595-4db8-ae3d-c77d10e96e7f
+
+### Health and active analysis mode
+GET {{baseUrl}}/api/health
+
+### Search the clearly labeled fictional sample corpus
+GET {{baseUrl}}/api/papers?q=learning&source=demo&sort=relevance&page=1&page_size=8
+
+### Search real metadata from arXiv's free public API
+GET {{baseUrl}}/api/papers?q=transformer&category=cs.LG&source=arxiv&sort=newest&page=1&page_size=8
+
+### This browser's reading list
+GET {{baseUrl}}/api/library
+X-Reader-ID: {{readerId}}
+
+### API reference
+GET {{baseUrl}}/docs
