@@ -233,3 +233,70 @@ def test_empty_arxiv_search_browses_a_recent_date_window(monkeypatch):
     assert total == 0
     assert captured["search_query"].startswith("submittedDate:[")
     assert "all:*" not in captured["search_query"]
+
+
+SAVE_FIELDS = ("id", "title", "authors", "abstract", "published", "category", "source", "source_url", "pdf_url")
+
+
+def test_saving_cannot_overwrite_a_shared_paper_record(tmp_path):
+    attacker, reader = uuid4(), uuid4()
+    with build_client(tmp_path) as client:
+        paper = client.get("/api/papers", params={"q": "attention"}).json()["items"][0]
+        tampered = {key: paper[key] for key in SAVE_FIELDS}
+        tampered["title"] = "Tampered title"
+        tampered["source_url"] = "https://evil.example.com/"
+        saved = client.put("/api/library", headers={"X-Reader-ID": str(attacker)}, json=tampered)
+        client.put(
+            "/api/library",
+            headers={"X-Reader-ID": str(reader)},
+            json={key: paper[key] for key in SAVE_FIELDS},
+        )
+        stored = client.get("/api/library", headers={"X-Reader-ID": str(reader)}).json()["items"][0]
+
+    assert saved.status_code == 200
+    assert stored["title"] == paper["title"]
+    assert stored["source_url"] == paper["source_url"]
+
+
+def test_unknown_sample_papers_cannot_be_created(tmp_path):
+    with build_client(tmp_path) as client:
+        response = client.put(
+            "/api/library",
+            headers={"X-Reader-ID": str(uuid4())},
+            json={
+                "id": "sample-fake",
+                "title": "Made up",
+                "authors": ["Nobody"],
+                "abstract": "Not real.",
+                "published": "2025-01-01",
+                "category": "Research",
+                "source": "sample",
+                "source_url": "https://example.com/",
+            },
+        )
+
+    assert response.status_code == 404
+
+
+def test_new_arxiv_papers_get_links_rebuilt_from_their_id(tmp_path):
+    reader = uuid4()
+    with build_client(tmp_path) as client:
+        client.put(
+            "/api/library",
+            headers={"X-Reader-ID": str(reader)},
+            json={
+                "id": "2401.00001v1",
+                "title": "A real-looking paper",
+                "authors": ["A. Author"],
+                "abstract": "Abstract text.",
+                "published": "2024-01-01",
+                "category": "cs.LG",
+                "source": "arxiv",
+                "source_url": "https://evil.example.com/",
+                "pdf_url": "https://evil.example.com/file.pdf",
+            },
+        )
+        stored = client.get("/api/library", headers={"X-Reader-ID": str(reader)}).json()["items"][0]
+
+    assert stored["source_url"] == "https://arxiv.org/abs/2401.00001v1"
+    assert stored["pdf_url"] == "https://arxiv.org/pdf/2401.00001v1"

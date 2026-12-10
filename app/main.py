@@ -17,6 +17,7 @@ from app.database import (
     get_paper,
     initialize_database,
     remove_from_library,
+    UnknownSamplePaper,
     save_paper,
     search_samples,
 )
@@ -202,7 +203,10 @@ def create_app(
         reader_id: UUID = Header(alias="X-Reader-ID", description="Anonymous browser UUID; not an authentication credential."),
     ) -> LibrarySaveResponse:
         """Save paper metadata and add the paper to this browser's reading list."""
-        save_paper(configured.database_path, reader_id, paper)
+        try:
+            save_paper(configured.database_path, reader_id, paper)
+        except UnknownSamplePaper as exc:
+            raise HTTPException(status_code=404, detail="That sample paper does not exist.") from exc
         return LibrarySaveResponse(
             saved=True,
             paper_id=paper.id,

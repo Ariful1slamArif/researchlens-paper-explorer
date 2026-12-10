@@ -1,4 +1,4 @@
-# ResearchLens — AI Research Paper Explorer
+# ResearchLens — Research Paper Explorer
 
 ResearchLens is a small, full-stack paper-discovery app built to practice Python backend engineering and explore how AI/ML tools can support research reading. Search a clearly labeled sample collection or fetch real paper metadata from arXiv, inspect transparent summaries and keyword signals, discover related records, and keep a personal reading list.
 
@@ -105,6 +105,10 @@ See [`examples/search.http`](examples/search.http) for ready-to-use sample and a
 
 The arXiv API is an unauthenticated public metadata service, not a bulk-download or guaranteed-availability service. Its response is parsed from Atom XML, and live searches can be slower or temporarily unavailable. Requests fail explicitly with an upstream error; the application does not silently substitute sample results. Review the [arXiv API manual](https://info.arxiv.org/help/api/user-manual.html) and its linked terms before significant use.
 
+### Shared-record protection
+
+Saving a paper only adds it to the reader's list. Existing paper records are never rewritten from client input, unknown sample IDs are rejected with `404`, and a new arXiv paper's abstract and PDF links are rebuilt from its arXiv ID, so one browser cannot change what other readers see or point them to an arbitrary site.
+
 ## Tests
 
 From the project folder with the virtual environment active:
@@ -127,18 +131,12 @@ The discovery and mobile images above are genuine captures from the local app. U
 
 `render.yaml` is a Render Blueprint for a single free Python web service and its `/api/health` check. The app does not need credentials or a paid AI/model service.
 
-### Publish only after deciding to proceed
+### Deploy
 
-No repository, hosting account, Git push, or deployment is created by these instructions. Before publishing, verify that the repository contains only the ResearchLens project and that no `.env`, local database, `.venv`, personal files, or unrelated projects are staged. The fictional `app/sample_data.json` is intentionally included because the demo needs its small, clearly labeled seed records.
-
-After you explicitly approve publishing:
-
-1. Create a GitHub repository named `researchlens-ai-research-paper-explorer`. For a portfolio project, the proposal is **public**; choose private instead if you do not want the source publicly visible.
-2. Upload only the contents of this `researchlens` project folder. Do not upload `.env`, `.venv`, `data/`, SQLite files, personal documents, or unrelated workspace projects.
-3. Sign in to Render yourself and choose **New → Blueprint**.
-4. Connect the approved GitHub repository and select the branch containing `render.yaml`.
-5. Review the Blueprint: it defines one free `researchlens-demo` web service. Confirm the plan and any current terms or billing prompts before applying it.
-6. Wait for the build and `/api/health` check. Open the `*.onrender.com` URL shown in your Render dashboard; `/docs` is available on that service too.
+1. Sign in to Render yourself and choose **New → Blueprint**.
+2. Connect the approved GitHub repository and select the branch containing `render.yaml`.
+3. Review the Blueprint: it defines one free `researchlens-demo` web service. Confirm the plan and any current terms or billing prompts before applying it.
+4. Wait for the build and `/api/health` check. Open the `*.onrender.com` URL shown in your Render dashboard; `/docs` is available on that service too.
 
 ### Free-tier behavior and data persistence
 

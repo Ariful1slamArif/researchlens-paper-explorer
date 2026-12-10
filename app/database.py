@@ -168,39 +168,43 @@ def get_paper(database_path: Path, paper_id: str) -> Paper | None:
     return _paper_from_row(row) if row is not None else None
 
 
+class UnknownSamplePaper(Exception):
+    """A client tried to save a sample record that does not exist locally."""
+
+
 def save_paper(database_path: Path, reader_id: UUID, payload: PaperSave) -> None:
+    """Add a paper to a reader's list without letting clients rewrite shared records.
+
+    Existing papers are never updated from client input. A new arXiv paper is
+    stored once, with its links rebuilt from the arXiv ID so a client cannot
+    point other readers to an arbitrary URL. Sample papers must already exist.
+    """
     paper = payload.model_dump(mode="json")
     with connect(database_path) as connection:
-        connection.execute(
-            """
-            INSERT INTO papers
-                (id, title, authors_json, abstract, published, category, source,
-                 source_url, pdf_url, is_sample_data)
-            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-            ON CONFLICT(id) DO UPDATE SET
-                title = excluded.title,
-                authors_json = excluded.authors_json,
-                abstract = excluded.abstract,
-                published = excluded.published,
-                category = excluded.category,
-                source = excluded.source,
-                source_url = excluded.source_url,
-                pdf_url = excluded.pdf_url,
-                is_sample_data = excluded.is_sample_data
-            """,
-            (
-                paper["id"],
-                paper["title"],
-                json.dumps(paper["authors"]),
-                paper["abstract"],
-                paper["published"],
-                paper["category"],
-                paper["source"],
-                paper["source_url"],
-                paper["pdf_url"],
-                int(paper["source"] == "sample"),
-            ),
-        )
+        exists = connection.execute(
+            "SELECT 1 FROM papers WHERE id = ?", (paper["id"],)
+        ).fetchone()
+        if exists is None:
+            if paper["source"] != "arxiv":
+                raise UnknownSamplePaper(paper["id"])
+            connection.execute(
+                """
+                INSERT INTO papers
+                    (id, title, authors_json, abstract, published, category, source,
+                     source_url, pdf_url, is_sample_data)
+                VALUES (?, ?, ?, ?, ?, ?, 'arxiv', ?, ?, 0)
+                """,
+                (
+                    paper["id"],
+                    paper["title"],
+                    json.dumps(paper["authors"]),
+                    paper["abstract"],
+                    paper["published"],
+                    paper["category"],
+                    f"https://arxiv.org/abs/{paper['id']}",
+                    f"https://arxiv.org/pdf/{paper['id']}",
+                ),
+            )
         connection.execute(
             "INSERT OR IGNORE INTO reading_list (reader_id, paper_id) VALUES (?, ?)",
             (str(reader_id), paper["id"]),
