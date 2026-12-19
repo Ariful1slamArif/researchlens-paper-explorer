@@ -1,5 +1,7 @@
 # ResearchLens — Research Paper Explorer
 
+![Tests](https://github.com/Ariful1slamArif/researchlens-paper-explorer/actions/workflows/tests.yml/badge.svg)
+
 ResearchLens is a small, full-stack paper-discovery app built to practice Python backend engineering and explore how AI/ML tools can support research reading. Search a clearly labeled sample collection or fetch real paper metadata from arXiv, inspect transparent summaries and keyword signals, discover related records, and keep a personal reading list.
 
 > **Honest analysis notice:** ResearchLens does not call an AI model. Its brief summaries are extractive previews of the abstract, its keywords are selected with a small frequency-based heuristic, and related papers are ranked by category and keyword overlap. Every result labels this as **“Demo heuristics · not AI.”** The built-in papers are fictional sample records, not real citations. arXiv mode returns real metadata and abstracts, but the analysis remains demo-only.
