@@ -78,6 +78,19 @@ Stop with `Ctrl+C`. If PowerShell blocks virtual-environment activation, either 
 
 The default SQLite file is `data/researchlens.sqlite3` under the project folder. It is ignored by Git. To use another location, change `DATABASE_PATH` in `.env`. Set `ARXIV_ENABLED=false` to turn off external metadata requests. `LOG_LEVEL` accepts `DEBUG`, `INFO`, `WARNING`, `ERROR`, or `CRITICAL`.
 
+## Run with Docker
+
+Build the image and start a container:
+
+```powershell
+docker build -t researchlens-paper-explorer .
+docker run -p 8000:8000 researchlens-paper-explorer
+```
+
+Then open http://localhost:8000 and the API docs at http://localhost:8000/docs. The health check is at http://localhost:8000/api/health.
+
+The SQLite database is stored at `/app/data/researchlens.sqlite3` inside the container, so reading lists are lost when the container is removed. To keep them, mount a volume: `docker run -p 8000:8000 -v researchlens-data:/app/data researchlens-paper-explorer`.
+
 ## REST API
 
 All responses and error details are JSON except the HTML home page. FastAPI generates the complete interactive schema at `/docs`.
